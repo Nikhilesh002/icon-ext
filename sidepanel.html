@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Icon Shelf</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>Icon Shelf</h1>
+      <p>Search and click to copy PNG</p>
+    </header>
+
+    <div class="search-wrap">
+      <input
+        id="searchInput"
+        type="search"
+        placeholder="Search icons (name, folder)..."
+        autocomplete="off"
+      />
+    </div>
+
+    <main>
+      <div id="status" class="status">Loading icons...</div>
+      <div id="grid" class="grid" aria-live="polite"></div>
+    </main>
+
+    <template id="cardTemplate">
+      <button class="card" type="button" title="Copy image">
+        <img loading="lazy" alt="" />
+        <span class="label"></span>
+      </button>
+    </template>
+
+    <script src="sidepanel.js"></script>
+  </body>
+</html>
