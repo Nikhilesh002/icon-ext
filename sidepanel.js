@@ -86,17 +86,34 @@ function getPackageRoot() {
 }
 
 function toImageMeta(path) {
-  const noExt = path.replace(/\.png$/i, '');
+  const relativePath = path.replace(/^imgs\//i, '');
+  const noExt = relativePath.replace(/\.png$/i, '');
   const parts = noExt.split('/');
   const name = parts.at(-1) || noExt;
   const folder = parts.length > 1 ? parts.slice(0, -1).join(' / ') : 'root';
+  const folderBadge = parts.length > 1 ? parts[0] : 'root';
   return {
     path,
     url: chrome.runtime.getURL(path),
     name,
     folder,
-    searchable: normalize(`${path} ${name} ${folder}`),
+    folderBadge,
+    searchable: normalize(`${relativePath} ${name} ${folder} ${folderBadge}`),
   };
+}
+
+function groupByFolder(images) {
+  const grouped = new Map();
+
+  for (const image of images) {
+    const key = image.folder;
+    if (!grouped.has(key)) {
+      grouped.set(key, []);
+    }
+    grouped.get(key).push(image);
+  }
+
+  return [...grouped.entries()].sort((a, b) => a[0].localeCompare(b[0]));
 }
 
 function render(images) {
@@ -110,21 +127,48 @@ function render(images) {
   setStatus(`${images.length} icon${images.length === 1 ? '' : 's'}`);
 
   const fragment = document.createDocumentFragment();
+  const groups = groupByFolder(images);
 
-  for (const image of images) {
-    const card = cardTemplate.content.firstElementChild.cloneNode(true);
-    const img = card.querySelector('img');
-    const label = card.querySelector('.label');
+  for (const [folder, groupImages] of groups) {
+    const section = document.createElement('section');
+    section.className = 'group';
 
-    img.src = image.url;
-    img.alt = image.name;
-    label.textContent = image.name;
+    const head = document.createElement('div');
+    head.className = 'group-head';
 
-    card.setAttribute('aria-label', `Copy ${image.name}`);
-    card.title = `${image.folder} / ${image.name}`;
-    card.dataset.url = image.url;
+    const title = document.createElement('h2');
+    title.className = 'group-title';
+    title.textContent = folder;
 
-    fragment.appendChild(card);
+    const count = document.createElement('span');
+    count.className = 'group-count';
+    count.textContent = `${groupImages.length}`;
+
+    head.append(title, count);
+
+    const iconGrid = document.createElement('div');
+    iconGrid.className = 'icon-grid';
+
+    for (const image of groupImages) {
+      const card = cardTemplate.content.firstElementChild.cloneNode(true);
+      const img = card.querySelector('img');
+      const folderBadge = card.querySelector('.folder-badge');
+      const label = card.querySelector('.label');
+
+      img.src = image.url;
+      img.alt = image.name;
+      folderBadge.textContent = image.folderBadge;
+      label.textContent = image.name;
+
+      card.setAttribute('aria-label', `Copy ${image.name}`);
+      card.title = `${image.folder} / ${image.name}`;
+      card.dataset.url = image.url;
+
+      iconGrid.appendChild(card);
+    }
+
+    section.append(head, iconGrid);
+    fragment.appendChild(section);
   }
 
   grid.appendChild(fragment);

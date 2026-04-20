@@ -3,7 +3,8 @@
 A minimal Chrome side panel extension that:
 
 - recursively reads all PNG files inside `/imgs`
-- shows them in a responsive grid
+- groups icons by folder in a responsive grid
+- shows a folder badge on each icon card
 - supports search by file/folder name
 - copies clicked PNG to clipboard (for paste in tldraw canvas)
 
