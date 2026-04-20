@@ -3,7 +3,7 @@
   "name": "Icon Shelf for tldraw",
   "version": "1.0.0",
   "description": "Search and copy PNG icons from /imgs into clipboard.",
-  "permissions": ["sidePanel", "clipboardWrite"],
+  "permissions": ["sidePanel", "clipboardWrite", "tabs"],
   "action": {
     "default_title": "Open Icon Shelf"
   },

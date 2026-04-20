@@ -158,7 +158,7 @@ function render(images) {
       img.src = image.url;
       img.alt = image.name;
       folderBadge.textContent = image.folderBadge;
-      label.textContent = image.name;
+      label.textContent = image.name.replace('Arch_Amazon-', '').replace('_48', '').replace('-', ' ');
 
       card.setAttribute('aria-label', `Copy ${image.name}`);
       card.title = `${image.folder} / ${image.name}`;

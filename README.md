@@ -33,6 +33,8 @@ icon-ext/
 5. Click the extension toolbar icon to open side panel.
 6. Search icons, click one icon to copy, then paste in tldraw.
 
+The side panel is enabled only on `https://tldraw.com` (and `https://www.tldraw.com`) tabs.
+
 ## Notes
 
 - Copy requires a user click gesture (already handled by clicking an icon).
